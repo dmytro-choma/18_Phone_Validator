@@ -9,14 +9,6 @@ const validateNumber = (input) => {
     return;
   }
 
-  // REGEX BREAKDOWN:
-  // ^1?            -> Optional country code '1'
-  // [\s-]?         -> Optional space or dash
-  // (\(\d{3}\)|\d{3}) -> 555 OR (555)
-  // [\s-]?         -> Optional space or dash
-  // \d{3}          -> 3 digits
-  // [\s-]?         -> Optional space or dash
-  // \d{4}$         -> 4 digits at the end
   const phoneRegex = /^1?[\s-]?(\(\d{3}\)|\d{3})[\s-]?\d{3}[\s-]?\d{4}$/;
 
   const pTag = document.createElement('p');
@@ -38,7 +30,6 @@ checkBtn.addEventListener('click', () => {
   userInput.value = '';
 });
 
-// Allow 'Enter' key to trigger validation
 userInput.addEventListener('keydown', (e) => {
   if (e.key === 'Enter') {
     validateNumber(userInput.value);
